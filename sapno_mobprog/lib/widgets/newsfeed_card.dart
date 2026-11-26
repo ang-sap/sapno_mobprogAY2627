@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
@@ -27,16 +28,19 @@ class NewsFeedCard extends StatelessWidget {
     required this.date,
   });
 
-  // Profile Avatar
   Widget buildAvatar() {
     return CircleAvatar(
-      radius: 20,
-      backgroundColor: Colors.grey[400],
+      radius: ScreenUtil().setSp(13),
+      backgroundColor: Colors.transparent,
       backgroundImage: profileImagePath != null
           ? AssetImage(profileImagePath!)
           : null,
       child: profileImagePath == null
-          ? const Icon(Icons.person, color: Colors.white)
+          ? Icon(
+              Icons.person,
+              color: FB_DARK_PRIMARY,
+              size: ScreenUtil().setSp(19),
+            )
           : null,
     );
   }
@@ -44,61 +48,64 @@ class NewsFeedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: EdgeInsets.all(ScreenUtil().setSp(10)),
+      margin: EdgeInsets.symmetric(
+        horizontal: ScreenUtil().setWidth(7),
+        vertical: ScreenUtil().setHeight(4),
+      ),
+      color: const Color(0xFFFAF6FA),
+      elevation: 1,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(
+          color: Color(0xFFE3DCE6),
+          width: 0.8,
+        ),
+      ),
       child: Padding(
-        padding: EdgeInsets.all(ScreenUtil().setSp(10)),
+        padding: EdgeInsets.all(ScreenUtil().setSp(8)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // User Information
             Row(
               children: [
                 buildAvatar(),
-                SizedBox(width: ScreenUtil().setWidth(10)),
+                SizedBox(width: ScreenUtil().setWidth(6)),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CustomText(
                         text: userName,
-                        fontSize: ScreenUtil().setSp(15),
+                        fontSize: ScreenUtil().setSp(13),
                         color: Colors.black,
                         fontWeight: FontWeight.bold,
                       ),
-                      Row(
-                        children: [
-                          CustomText(
-                            text: date,
-                            fontSize: ScreenUtil().setSp(12),
-                            color: Colors.grey,
-                          ),
-                          const SizedBox(width: 3),
-                          Icon(
-                            Icons.public,
-                            color: Colors.grey,
-                            size: ScreenUtil().setSp(15),
-                          ),
-                        ],
+                      CustomText(
+                        text: date,
+                        fontSize: ScreenUtil().setSp(10),
+                        color: Colors.grey,
                       ),
                     ],
                   ),
                 ),
-                const Icon(Icons.more_horiz),
+                Icon(
+                  Icons.more_horiz,
+                  color: Colors.black,
+                  size: ScreenUtil().setSp(19),
+                ),
               ],
             ),
 
-            SizedBox(height: ScreenUtil().setHeight(10)),
+            SizedBox(height: ScreenUtil().setHeight(5)),
 
-            // Post Content
             CustomText(
               text: postContent,
-              fontSize: ScreenUtil().setSp(12),
+              fontSize: ScreenUtil().setSp(11),
               color: Colors.black,
             ),
 
-            // Post Image
             if (hasImage || postImagePath != null) ...[
-              SizedBox(height: ScreenUtil().setHeight(10)),
+              SizedBox(height: ScreenUtil().setHeight(8)),
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: postImagePath != null
@@ -136,117 +143,119 @@ class NewsFeedCard extends StatelessWidget {
               ),
             ],
 
-            SizedBox(height: ScreenUtil().setHeight(10)),
+            SizedBox(height: ScreenUtil().setHeight(8)),
 
-            // Likes, Comments and Shares Count
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    Icon(
+                Expanded(
+                  child: TextButton.icon(
+                    onPressed: () {},
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: Size(
+                        0,
+                        ScreenUtil().setHeight(30),
+                      ),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      visualDensity: VisualDensity.compact,
+                      foregroundColor: FB_PRIMARY,
+                    ),
+                    icon: Icon(
                       Icons.thumb_up,
-                      color: FB_PRIMARY,
-                      size: ScreenUtil().setSp(16),
+                      size: ScreenUtil().setSp(17),
                     ),
-                    SizedBox(width: ScreenUtil().setWidth(5)),
-                    CustomText(
-                      text: numOfLikes.toString(),
-                      fontSize: ScreenUtil().setSp(11),
-                      color: Colors.grey,
+                    label: Text(
+                      numOfLikes.toString(),
+                      style: TextStyle(
+                        fontSize: ScreenUtil().setSp(10),
+                      ),
                     ),
-                  ],
+                  ),
                 ),
-                CustomText(
-                  text: '$numOfComments Comments',
-                  fontSize: ScreenUtil().setSp(11),
-                  color: Colors.grey,
+                Expanded(
+                  child: TextButton.icon(
+                    onPressed: () {},
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: Size(
+                        0,
+                        ScreenUtil().setHeight(30),
+                      ),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      visualDensity: VisualDensity.compact,
+                      foregroundColor: FB_PRIMARY,
+                    ),
+                    icon: Icon(
+                      Icons.comment,
+                      size: ScreenUtil().setSp(17),
+                    ),
+                    label: Text(
+                      'Comment',
+                      style: TextStyle(
+                        fontSize: ScreenUtil().setSp(10),
+                      ),
+                    ),
+                  ),
                 ),
-                CustomText(
-                  text: '$numOfShares Shares',
-                  fontSize: ScreenUtil().setSp(11),
-                  color: Colors.grey,
+                Expanded(
+                  child: TextButton.icon(
+                    onPressed: () {},
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: Size(
+                        0,
+                        ScreenUtil().setHeight(30),
+                      ),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      visualDensity: VisualDensity.compact,
+                      foregroundColor: FB_PRIMARY,
+                    ),
+                    icon: Icon(
+                      Icons.share,
+                      size: ScreenUtil().setSp(17),
+                    ),
+                    label: Text(
+                      'Share',
+                      style: TextStyle(
+                        fontSize: ScreenUtil().setSp(10),
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
 
-            const Divider(),
+            SizedBox(height: ScreenUtil().setHeight(3)),
 
-            // Like, Comment and Share Buttons
-            Row(
-              children: [
-                Expanded(
-                  child: TextButton.icon(
-                    onPressed: () {},
-                    icon: const Icon(Icons.thumb_up_alt_outlined),
-                    label: const Text('Like'),
-                  ),
-                ),
-                Expanded(
-                  child: TextButton.icon(
-                    onPressed: () {},
-                    icon: const Icon(Icons.comment_outlined),
-                    label: const Text('Comment'),
-                  ),
-                ),
-                Expanded(
-                  child: TextButton.icon(
-                    onPressed: () {},
-                    icon: const Icon(Icons.share_outlined),
-                    label: const Text('Share'),
-                  ),
-                ),
-              ],
-            ),
-
-            // Write a Comment
             Row(
               children: [
                 buildAvatar(),
-                SizedBox(width: ScreenUtil().setWidth(10)),
+                SizedBox(width: ScreenUtil().setWidth(7)),
                 Expanded(
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: ScreenUtil().setSp(10),
-                      vertical: ScreenUtil().setSp(8),
+                      horizontal: ScreenUtil().setWidth(10),
+                      vertical: ScreenUtil().setHeight(7),
                     ),
                     decoration: BoxDecoration(
                       color: Colors.grey[200],
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: CustomText(
-                            text: 'Write a comment...',
-                            fontSize: ScreenUtil().setSp(11),
-                            color: Colors.grey,
-                          ),
-                        ),
-                        Icon(
-                          Icons.emoji_emotions_outlined,
-                          color: Colors.grey,
-                          size: ScreenUtil().setSp(17),
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(8)),
-                        Icon(
-                          Icons.camera_alt_outlined,
-                          color: Colors.grey,
-                          size: ScreenUtil().setSp(17),
-                        ),
-                      ],
+                    child: CustomText(
+                      text: 'Write a comment...',
+                      fontSize: ScreenUtil().setSp(10),
+                      color: Colors.grey,
                     ),
                   ),
                 ),
               ],
             ),
 
-            SizedBox(height: ScreenUtil().setHeight(10)),
+            SizedBox(height: ScreenUtil().setHeight(7)),
 
-            // View Comments
             CustomText(
               text: 'View comments',
-              fontSize: ScreenUtil().setSp(12),
+              fontSize: ScreenUtil().setSp(11),
               fontWeight: FontWeight.bold,
               color: Colors.black,
             ),
