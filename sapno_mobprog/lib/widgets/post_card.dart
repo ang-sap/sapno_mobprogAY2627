@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -15,7 +15,7 @@ class NewsFeedCard extends StatelessWidget {
   final String? profileImagePath;
   final String? postImagePath;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -28,20 +28,85 @@ class NewsFeedCard extends StatelessWidget {
     required this.date,
   });
 
-  Widget buildAvatar() {
+  ImageProvider? _getImageProvider(String? path) {
+    final imagePath = path?.trim() ?? '';
+
+    if (imagePath.isEmpty) {
+      return null;
+    }
+
+    final uri = Uri.tryParse(imagePath);
+
+    if (uri != null &&
+        (uri.scheme == 'http' || uri.scheme == 'https')) {
+      return NetworkImage(imagePath);
+    }
+
+    return AssetImage(imagePath);
+  }
+
+  Widget _avatarFallback() {
     return CircleAvatar(
       radius: ScreenUtil().setSp(13),
-      backgroundColor: Colors.transparent,
-      backgroundImage: profileImagePath != null
-          ? AssetImage(profileImagePath!)
-          : null,
-      child: profileImagePath == null
-          ? Icon(
-              Icons.person,
-              color: FB_DARK_PRIMARY,
-              size: ScreenUtil().setSp(19),
-            )
-          : null,
+      backgroundColor: Colors.grey[200],
+      child: Icon(
+        Icons.person,
+        color: FB_DARK_PRIMARY,
+        size: ScreenUtil().setSp(19),
+      ),
+    );
+  }
+
+  Widget buildAvatar() {
+    final imageProvider = _getImageProvider(profileImagePath);
+
+    if (imageProvider == null) {
+      return _avatarFallback();
+    }
+
+    return ClipOval(
+      child: Image(
+        image: imageProvider,
+        width: ScreenUtil().setSp(26),
+        height: ScreenUtil().setSp(26),
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          return _avatarFallback();
+        },
+      ),
+    );
+  }
+
+  Widget _imageFallback() {
+    return Container(
+      width: double.infinity,
+      height: ScreenUtil().setHeight(220),
+      color: Colors.grey[200],
+      child: const Center(
+        child: Icon(
+          Icons.image_outlined,
+          size: 45,
+          color: Colors.grey,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPostImage() {
+    final imageProvider = _getImageProvider(postImagePath);
+
+    if (imageProvider == null) {
+      return _imageFallback();
+    }
+
+    return Image(
+      image: imageProvider,
+      width: double.infinity,
+      height: ScreenUtil().setHeight(220),
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return _imageFallback();
+      },
     );
   }
 
@@ -95,56 +160,20 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-
             SizedBox(height: ScreenUtil().setHeight(5)),
-
             CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(11),
               color: Colors.black,
             ),
-
-            if (hasImage || postImagePath != null) ...[
+            if (hasImage || (postImagePath?.trim().isNotEmpty ?? false)) ...[
               SizedBox(height: ScreenUtil().setHeight(8)),
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: postImagePath != null
-                    ? Image.asset(
-                        postImagePath!,
-                        width: double.infinity,
-                        height: ScreenUtil().setHeight(220),
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            height: ScreenUtil().setHeight(220),
-                            color: Colors.grey[200],
-                            child: const Center(
-                              child: Icon(
-                                Icons.broken_image,
-                                size: 40,
-                                color: Colors.grey,
-                              ),
-                            ),
-                          );
-                        },
-                      )
-                    : Container(
-                        width: double.infinity,
-                        height: ScreenUtil().setHeight(220),
-                        color: Colors.grey[200],
-                        child: const Center(
-                          child: Icon(
-                            Icons.image_outlined,
-                            size: 45,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ),
+                child: _buildPostImage(),
               ),
             ],
-
             SizedBox(height: ScreenUtil().setHeight(8)),
-
             Row(
               children: [
                 Expanded(
@@ -224,9 +253,7 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-
             SizedBox(height: ScreenUtil().setHeight(3)),
-
             Row(
               children: [
                 buildAvatar(),
@@ -250,9 +277,7 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-
             SizedBox(height: ScreenUtil().setHeight(7)),
-
             CustomText(
               text: 'View comments',
               fontSize: ScreenUtil().setSp(11),

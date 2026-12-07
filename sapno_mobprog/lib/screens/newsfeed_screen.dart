@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -9,25 +9,27 @@ class NewsFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        NewsFeedCard(
+        PostCard(
           userName: 'Angela Sapno',
           postContent: 'Kamusta!',
           numOfLikes: 100,
           numOfComments: 10,
           numOfShares: 2,
+          profileImagePath: 'assets/images/owl.jpg',
           date: 'October 11',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Karel Santos',
           postContent: 'Kicking off the holiday season with ICpEP-NCR!',
           numOfLikes: 200,
           numOfComments: 42,
           numOfShares: 5,
           hasImage: true,
+          profileImagePath: 'https://picsum.photos/id/1005/200/200',
           postImagePath: 'assets/images/owl.jpg',
           date: 'December 2',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Angela Sapno',
           postContent: 'What a beautiful day!',
           numOfLikes: 250,
@@ -38,59 +40,66 @@ class NewsFeedScreen extends StatelessWidget {
           postImagePath: 'assets/images/sunnyday.jpg',
           date: 'December 3',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Khloe Balallo',
           postContent: 'Enjoying my day!',
           numOfLikes: 150,
           numOfComments: 20,
           numOfShares: 3,
+          profileImagePath: 'https://picsum.photos/id/1011/200/200',
           date: 'December 4',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Roselle Garcera',
           postContent: 'Learning Flutter one widget at a time.',
           numOfLikes: 180,
           numOfComments: 25,
           numOfShares: 4,
           hasImage: true,
+          profileImagePath: 'assets/images/owl.jpg',
           date: 'December 5',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Karel Santos',
           postContent: 'Another productive day!',
           numOfLikes: 90,
           numOfComments: 12,
           numOfShares: 1,
+          profileImagePath: 'https://picsum.photos/id/1025/200/200',
           date: 'December 6',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Angela Sapno',
           postContent: 'A little progress every day.',
           numOfLikes: 300,
           numOfComments: 55,
           numOfShares: 8,
           hasImage: true,
+          profileImagePath: 'assets/images/owl.jpg',
           postImagePath: 'assets/images/sunnyday.jpg',
           date: 'December 7',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Khloe Balallo',
           postContent: 'Working on our new project!',
           numOfLikes: 120,
           numOfComments: 18,
           numOfShares: 2,
+          profileImagePath: 'https://picsum.photos/id/1062/200/200',
           date: 'December 8',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Roselle Garcera',
           postContent: 'Keep going, we are getting there!',
           numOfLikes: 220,
           numOfComments: 30,
           numOfShares: 6,
           hasImage: true,
+          profileImagePath: 'assets/images/owl.jpg',
+          postImagePath: 'https://picsum.photos/id/1018/600/400',
           date: 'December 9',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Karel Santos',
           postContent: 'Have a wonderful day, everyone!',
           numOfLikes: 175,
@@ -98,30 +107,33 @@ class NewsFeedScreen extends StatelessWidget {
           numOfShares: 4,
           date: 'December 10',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Angela Sapno',
           postContent: 'Making every moment count!',
           numOfLikes: 135,
           numOfComments: 16,
           numOfShares: 3,
+          profileImagePath: 'assets/images/owl.jpg',
           date: 'December 11',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Khloe Balallo',
           postContent: 'Good things take time.',
           numOfLikes: 280,
           numOfComments: 35,
           numOfShares: 7,
           hasImage: true,
+          profileImagePath: 'https://picsum.photos/id/1001/200/200',
           postImagePath: 'assets/images/sunnyday.jpg',
           date: 'December 12',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Roselle Garcera',
           postContent: 'Creating memories with good people.',
           numOfLikes: 195,
           numOfComments: 28,
           numOfShares: 4,
+          profileImagePath: 'assets/images/owl.jpg',
           date: 'December 13',
         ),
       ],
